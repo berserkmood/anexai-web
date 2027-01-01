@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="apple-mobile-web-app-title" content="Anexai" />
-  <link rel="stylesheet" href="assets/styles.css?v=4" />
+  <link rel="stylesheet" href="assets/styles.css?v=5" />
 </head>
 <body>
 
@@ -79,17 +79,20 @@
         </div>
 
         <!-- 2. VÍDEO DE DEMOSTRACIÓN (YouTube Short 7Dirjjsu62A, vertical 9:16).
-             Se muestra el poster con un botón de play; el reproductor de YouTube (youtube-nocookie)
-             solo se carga al pulsar, así la página va rápida y no hay cookies de YouTube
-             antes de que el visitante quiera ver el vídeo. -->
+             Se muestra una carátula local con un botón "Ver vídeo"; el reproductor (youtube-nocookie)
+             solo se carga al pulsar. Antes del clic no hay ninguna petición a Google. -->
+        <div class="hero-media">
         <div class="hero-video" id="video">
-          <button type="button" class="video-facade" data-yt-id="7Dirjjsu62A"
-                  aria-label="Reproducir el vídeo de demostración: el asistente atiende a un paciente por WhatsApp">
+          <button type="button" class="video-facade" data-yt-id="7Dirjjsu62A" aria-describedby="video-note"
+                  aria-label="Ver vídeo de demostración: el asistente atiende a un paciente por WhatsApp">
             <img src="/assets/video/anexai_demo_poster.jpg" alt="" width="1080" height="1920" decoding="async" />
             <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+              Ver vídeo
             </span>
           </button>
+        </div>
+        <p class="video-note" id="video-note">Al reproducir el vídeo, YouTube puede instalar cookies. Más información en <a href="/privacidad#cookies">Cookies</a></p>
         </div>
       </div>
     </section>
@@ -269,7 +272,9 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
+        <a href="/aviso-legal">Aviso legal</a>
         <a href="/privacidad">Privacidad</a>
+        <a href="/privacidad#cookies">Cookies</a>
         <a href="/terminos">Términos</a>
       </div>
       <p>&copy; <span id="year">2026</span> Anexai · Telde, Gran Canaria</p>
@@ -305,7 +310,7 @@
         });
       });
 
-      // Vídeo del hero: al pulsar el poster se carga el Short de YouTube y empieza con sonido.
+      // Vídeo del hero: al pulsar la carátula se carga el Short de YouTube y empieza con sonido.
       var facade = document.querySelector('.video-facade');
       if (facade) {
         facade.addEventListener('click', function () {

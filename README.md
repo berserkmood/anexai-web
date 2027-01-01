@@ -9,6 +9,7 @@ Google (consent screen) y como landing del producto.
 ```
 anexai-web/
 ├── index.html          Landing
+├── aviso-legal.html     Aviso legal (LSSI)
 ├── privacidad.html      Política de privacidad (incluye la cláusula de Google API Services User Data Policy)
 ├── terminos.html         Términos y condiciones
 ├── assets/
@@ -19,7 +20,7 @@ anexai-web/
 └── README.md
 ```
 
-No hay build step, backend, formularios, cookies ni analítica: son tres
+No hay build step, backend, formularios, cookies propias ni analítica: son cuatro
 páginas HTML servidas tal cual.
 
 ## Pendiente de rellenar antes de publicar
@@ -144,7 +145,7 @@ La home (`index.html`) debe, y ya lo hace:
 Debe estar publicada, ser accesible sin login, y mencionar
 explícitamente (ya está redactado en el archivo):
 
-- Qué datos de Google se solicitan y para qué (sección 3, "Uso de los
+- Qué datos de Google se solicitan y para qué (sección 4, "Uso de los
   datos de Google").
 - Que el uso cumple la
   [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
@@ -155,8 +156,8 @@ explícitamente (ya está redactado en el archivo):
 
 En el formulario de verificación, Google pide justificar **por qué** se
 necesita cada scope pedido (ej. `calendar.events`,
-`calendar.readonly`). Hay que explicar en una frase el uso concreto de
-cada uno — coincide con lo ya descrito en `privacidad.html` sección 3.
+`calendar.calendarlist.readonly`, `calendar.events.freebusy`). Hay que explicar en una frase el uso concreto de
+cada uno — coincide con lo ya descrito en `privacidad.html` sección 4.
 Regla general: pedir solo los scopes estrictamente necesarios (principio
 de mínimo privilegio); pedir de más ralentiza o bloquea la aprobación.
 

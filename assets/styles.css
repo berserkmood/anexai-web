@@ -289,10 +289,25 @@ a {
   border: 0;
 }
 
+/* Aviso de YouTube bajo el vídeo */
+.video-note {
+  max-width: 420px;
+  margin: 12px auto 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.video-note a {
+  color: var(--accent-ink);
+}
+
 /* Poster + botón de play: el iframe de YouTube se crea al pulsar */
 .video-facade {
   position: relative;
   padding: 0;
+  font: inherit;
   background: var(--bg-dark);
   cursor: pointer;
 }
@@ -306,24 +321,25 @@ a {
 
 .video-play {
   position: absolute;
-  top: 50%;
+  top: 66%; /* hueco libre de la carátula: no tapa su texto */
   left: 50%;
-  width: 72px;
-  height: 72px;
-  margin: -36px 0 0 -36px;
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px 14px 18px;
+  transform: translate(-50%, -50%);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: 4px; /* centra ópticamente el triángulo */
   box-shadow: 0 6px 20px rgba(6, 9, 13, 0.4);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .video-facade:hover .video-play {
-  transform: scale(1.06);
+  transform: translate(-50%, -50%) scale(1.06);
   background: #fff;
 }
 
